@@ -1,0 +1,34 @@
+[tool.poetry]
+name = "course-work-5"
+version = "0.1.0"
+description = "Курсовая работа по разделу DRF"
+authors = ["Ivan Sokolskiy <gladtycoon@gmail.com>"]
+license = "MIT"
+readme = "README.md"
+
+package-mode = false
+
+[[tool.poetry.source]]
+name = "aliyun"
+url = "https://mirrors.aliyun.com/pypi/simple/"
+priority = "primary"
+
+[tool.poetry.dependencies]
+python = ">=3.12,<4.0"
+django = ">=6.0.7,<7.0.0"
+djangorestframework = ">=3.17.1,<4.0.0"
+djangorestframework-simplejwt = ">=5.5.1,<6.0.0"
+django-cors-headers = ">=4.9.0,<5.0.0"
+psycopg2-binary = ">=2.9.12,<3.0.0"
+python-dotenv = ">=1.2.2,<2.0.0"
+ipython = ">=9.15.0,<10.0.0"
+celery = ">=5.6.3,<6.0.0"
+django-celery-beat = ">=2.9.0,<3.0.0"
+redis = ">=8.0.1,<9.0.0"
+drf-yasg = ">=1.21.15,<2.0.0"
+requests = ">=2.34.2,<3.0.0"
+pytelegrambotapi = "4.36.0"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
