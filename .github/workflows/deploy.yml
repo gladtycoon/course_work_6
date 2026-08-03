@@ -10,25 +10,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Create .env file
-        run: |
-          echo "DB_ENGINE=django.db.backends.postgresql" >> .env
-          echo "DB_NAME=course_work_6" >> .env
-          echo "DB_USER=admin" >> .env
-          echo "DB_PASSWORD=admin123" >> .env
-          echo "DB_HOST=db" >> .env
-          echo "DB_PORT=5432" >> .env
-          echo "REDIS_URL=redis://redis:6379/0" >> .env
-          echo "SECRET_KEY=supersecretkey" >> .env
-          echo "DEBUG=True" >> .env
-          echo "TELEGRAM_BOT_TOKEN=dummy" >> .env
-
-
       - name: Build Docker images
         run: docker compose build
 
       - name: Run Django tests
-        run: docker compose run web poetry run python manage.py test
+        run: docker compose run -e DB_ENGINE=django.db.backends.postgresql -e DB_NAME=course_work_6 -e DB_USER=admin -e DB_PASSWORD=admin123 -e DB_HOST=db -e DB_PORT=5432 -e REDIS_URL=redis://redis:6379/0 -e SECRET_KEY=supersecretkey -e DEBUG=True -e TELEGRAM_BOT_TOKEN=dummy -e CORS_ALLOWED_ORIGINS=http://localhost,http://127.0.0.1 web poetry run python manage.py test
 
   deploy:
     needs: test
@@ -43,6 +29,7 @@ jobs:
           username: ${{ secrets.SERVER_USER }}
           password: ${{ secrets.SERVER_PASSWORD }}
           script: |
-            cd /app
+            cd ~/app
+            git pull
             docker compose down
             docker compose up -d --build
